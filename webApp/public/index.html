@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>Court Monolith — Scoring</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Manrope:wght@200..800&family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===== CONNECT SCREEN ===== -->
+  <div id="connectScreen" class="connect-screen">
+    <div class="connect-card">
+
+      <!-- Left branding panel -->
+      <div class="connect-brand">
+        <span class="material-symbols-outlined connect-icon">sports_tennis</span>
+        <h1 class="connect-title">COURT MONOLITH</h1>
+        <p class="connect-sub">Configure your match and connect</p>
+        <button id="connectBtn" class="connect-btn">Connect</button>
+      </div>
+
+      <!-- Right config panel -->
+      <div class="connect-form">
+
+        <div class="config-grid">
+          <!-- Row 1 -->
+          <div class="config-group">
+            <label class="config-label">Sport</label>
+            <div class="config-toggle" id="sportToggle">
+              <button class="config-toggle__btn active" data-value="padel">Padel</button>
+              <button class="config-toggle__btn" data-value="tennis">Tennis</button>
+            </div>
+          </div>
+
+          <div class="config-group">
+            <label class="config-label">Best of</label>
+            <div class="config-toggle" id="bestOfToggle">
+              <button class="config-toggle__btn" data-value="1">1</button>
+              <button class="config-toggle__btn active" data-value="3">3</button>
+              <button class="config-toggle__btn" data-value="5">5</button>
+            </div>
+          </div>
+
+          <!-- Row 2 -->
+          <div class="config-group">
+            <label class="config-label">Mode</label>
+            <select id="modeSelect" class="config-select">
+              <option value="doubles" selected>Doubles</option>
+              <option value="singles">Singles</option>
+            </select>
+          </div>
+
+          <div class="config-group" id="gpGroup">
+            <label class="config-label">Golden Point</label>
+            <div class="config-toggle" id="gpToggle">
+              <button class="config-toggle__btn active" data-value="on">On</button>
+              <button class="config-toggle__btn" data-value="off">Off</button>
+            </div>
+            <span class="config-hint">After 2nd deuce</span>
+          </div>
+        </div><!-- /config-grid -->
+
+        <div class="config-row config-row--loc">
+          <div class="config-group config-group--half">
+            <label class="config-label">Country</label>
+            <input id="countryInput" class="connect-input" placeholder="detecting…" autocomplete="off" maxlength="10" />
+          </div>
+          <div class="config-group config-group--half">
+            <label class="config-label">City</label>
+            <input id="cityInput" class="connect-input" placeholder="detecting…" autocomplete="off" maxlength="10" />
+          </div>
+          <button id="locateBtn" class="locate-btn" type="button" title="Detect location">
+            <span class="material-symbols-outlined">my_location</span>
+          </button>
+        </div>
+
+        <div class="config-group">
+          <label class="config-label">Session ID</label>
+          <div class="session-id-row">
+            <input id="sessionId" class="connect-input" readonly />
+            <button id="regenerateBtn" class="regen-btn" type="button" title="Regenerate ID">
+              <span class="material-symbols-outlined">refresh</span>
+            </button>
+          </div>
+        </div>
+
+      </div><!-- /connect-form -->
+    </div>
+  </div>
+
+  <!-- ===== SCOREBOARD (hidden until connected) ===== -->
+  <div id="scoreboard" class="scoreboard hidden">
+
+    <!-- Top App Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="material-symbols-outlined topbar-logo-icon">sports_tennis</span>
+        <h1 class="topbar-title">COURT MONOLITH</h1>
+      </div>
+      <div class="topbar-center" id="matchProgress">
+        <span class="topbar-progress-text" id="progressText">— vs —</span>
+        <span class="live-badge"><span class="live-dot"></span> LIVE</span>
+      </div>
+      <button id="shareBtn" class="topbar-action" title="Share result">
+        <span class="material-symbols-outlined">share</span>
+      </button>
+    </header>
+
+    <!-- Main layout: sidebar + court -->
+    <div class="court-layout">
+
+      <!-- Sidebar Nav -->
+      <nav class="sidebar">
+        <a class="sidebar-item active" href="#" data-view="score">
+          <span class="material-symbols-outlined">scoreboard</span>
+          <span class="sidebar-label">Score</span>
+        </a>
+        <a class="sidebar-item" href="#" data-view="history">
+          <span class="material-symbols-outlined">history</span>
+          <span class="sidebar-label">History</span>
+        </a>
+        <a class="sidebar-item" href="#" data-view="stats">
+          <span class="material-symbols-outlined">leaderboard</span>
+          <span class="sidebar-label">Stats</span>
+        </a>
+      </nav>
+
+      <!-- Scoring Grid -->
+      <div class="scoring-grid">
+
+        <!-- Player 1 -->
+        <button class="player-block player-block--p1" id="player0">
+          <div class="player-block__bg-icon">
+            <span class="material-symbols-outlined">sports_tennis</span>
+          </div>
+          <div class="player-block__meta">
+            <span class="player-block__label" id="label0">Player 1</span>
+            <span class="material-symbols-outlined player-block__serve-icon" id="serveIcon0" style="display:none">stars</span>
+          </div>
+          <div class="player-block__score-wrap">
+            <div class="player-block__points" id="points0">0</div>
+            <span class="player-block__name" id="name0">PLAYER 1</span>
+          </div>
+          <div class="player-block__game-info">
+            <span class="player-block__games" id="games0">0</span>
+            <span class="player-block__games-label">Games</span>
+            <span class="player-block__separator">·</span>
+            <span class="player-block__sets" id="sets0">0</span>
+            <span class="player-block__sets-label">Sets</span>
+          </div>
+          <div class="player-block__hover-hint">
+            <span class="material-symbols-outlined">add_circle</span>
+            <span>Tap to Score</span>
+          </div>
+        </button>
+
+        <!-- Player 2 -->
+        <button class="player-block player-block--p2" id="player1">
+          <div class="player-block__meta">
+            <span class="player-block__label" id="label1">Player 2</span>
+          </div>
+          <div class="player-block__score-wrap">
+            <div class="player-block__points" id="points1">0</div>
+            <span class="player-block__name" id="name1">PLAYER 2</span>
+          </div>
+          <div class="player-block__game-info">
+            <span class="player-block__games" id="games1">0</span>
+            <span class="player-block__games-label">Games</span>
+            <span class="player-block__separator">·</span>
+            <span class="player-block__sets" id="sets1">0</span>
+            <span class="player-block__sets-label">Sets</span>
+          </div>
+          <div class="player-block__hover-hint">
+            <span class="material-symbols-outlined">add_circle</span>
+            <span>Tap to Score</span>
+          </div>
+        </button>
+
+      </div><!-- /scoring-grid -->
+    </div><!-- /court-layout -->
+
+    <!-- Floating Undo -->
+    <div class="undo-float">
+      <button id="undo" class="undo-btn">
+        <span class="material-symbols-outlined">undo</span>
+        <span class="undo-btn__text">Undo Action</span>
+      </button>
+    </div>
+
+    <!-- Mobile compact progress bar (shown on small screens) -->
+    <div class="mobile-progress" id="mobileProgress">
+      <span id="mobileProgressText">— vs —</span>
+      <span class="live-badge live-badge--sm"><span class="live-dot"></span> LIVE</span>
+    </div>
+
+  </div><!-- /scoreboard -->
+
+  <script src="app.js"></script>
+</body>
+</html>

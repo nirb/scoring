@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=Manrope:wght@200..800&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "inverse-primary": "#546600",
+              "on-secondary-container": "#c5d1e8",
+              "primary-dim": "#c7ef00",
+              "tertiary-container": "#fcdc43",
+              "error-container": "#b92902",
+              "outline": "#6d758c",
+              "background": "#060e20",
+              "tertiary-fixed": "#fcdc43",
+              "on-primary-container": "#4c5d00",
+              "surface-dim": "#060e20",
+              "on-surface": "#dee5ff",
+              "on-tertiary-container": "#5c4e00",
+              "surface-tint": "#f4ffc6",
+              "secondary": "#d8e3fb",
+              "on-tertiary": "#665600",
+              "surface-variant": "#192540",
+              "secondary-dim": "#cad5ed",
+              "on-secondary-fixed": "#354053",
+              "surface-container-lowest": "#000000",
+              "outline-variant": "#40485d",
+              "on-error-container": "#ffd2c8",
+              "error": "#ff7351",
+              "on-primary": "#546600",
+              "on-tertiary-fixed": "#473b00",
+              "on-primary-fixed": "#3c4a00",
+              "on-secondary": "#475266",
+              "primary-fixed-dim": "#c4ec00",
+              "secondary-fixed": "#d8e3fb",
+              "surface-container-highest": "#192540",
+              "surface-container-low": "#091328",
+              "tertiary-fixed-dim": "#edce35",
+              "surface": "#060e20",
+              "inverse-on-surface": "#4d556b",
+              "surface-container": "#0f1930",
+              "on-background": "#dee5ff",
+              "primary-fixed": "#d1fc00",
+              "inverse-surface": "#faf8ff",
+              "tertiary": "#ffeb9c",
+              "on-primary-fixed-variant": "#556800",
+              "error-dim": "#d53d18",
+              "surface-container-high": "#141f38",
+              "secondary-container": "#3c475a",
+              "tertiary-dim": "#edce35",
+              "primary-container": "#d1fc00",
+              "on-surface-variant": "#a3aac4",
+              "on-error": "#450900",
+              "on-secondary-fixed-variant": "#515c70",
+              "primary": "#f4ffc6",
+              "on-tertiary-fixed-variant": "#675700",
+              "secondary-fixed-dim": "#cad5ed",
+              "surface-bright": "#1f2b49"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Manrope"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      body {
+        background-color: #060e20;
+        color: #dee5ff;
+        font-family: 'Manrope', sans-serif;
+        overflow: hidden; /* Recommended for landscape mobile web apps */
+      }
+    </style>
+</head>
+<body class="dark selection:bg-primary selection:text-on-primary h-screen w-screen flex flex-col">
+<!-- Compact Landscape TopAppBar -->
+<header class="w-full z-50 flex justify-between items-center px-6 h-12 bg-[#091328] border-b border-[#192540]">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#f4ffc6] dark:text-[#d1fc00] text-xl">sports_tennis</span>
+<h1 class="font-['Space_Grotesk'] uppercase tracking-widest font-black text-sm text-[#f4ffc6]">COURT MONOLITH</h1>
+</div>
+<!-- Integrated Match Progress in Header for Landscape -->
+<div class="hidden md:flex items-center gap-8 bg-surface-container/50 px-4 py-1 rounded-full border border-outline-variant/20">
+<div class="flex items-center gap-4 text-xs font-headline font-bold uppercase tracking-tight">
+<span class="text-primary">ALCARAZ 6-2</span>
+<span class="text-outline-variant">|</span>
+<span class="text-on-surface">SINNER 4-3</span>
+</div>
+<span class="font-label text-[10px] font-bold text-tertiary flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span> LIVE
+  </span>
+</div>
+<button class="text-[#f4ffc6] dark:text-[#d1fc00] hover:bg-[#141f38] transition-colors active:scale-95 duration-100 p-1.5 rounded-lg">
+<span class="material-symbols-outlined text-xl">settings</span>
+</button>
+</header>
+<main class="flex-1 flex overflow-hidden relative">
+<!-- Sidebar Navigation (Adapted BottomNavBar for Landscape) -->
+<nav class="w-20 bg-[#091328] border-r border-[#192540] flex flex-col items-center py-6 gap-8">
+<a class="flex flex-col items-center justify-center bg-[#f4ffc6] text-[#060e20] rounded-xl w-14 h-14 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">scoreboard</span>
+<span class="font-['Space_Grotesk'] text-[8px] font-bold uppercase mt-1">Score</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#d8e3fb] opacity-60 hover:opacity-100 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-['Space_Grotesk'] text-[8px] font-bold uppercase mt-1">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#d8e3fb] opacity-60 hover:opacity-100 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="font-['Space_Grotesk'] text-[8px] font-bold uppercase mt-1">Stats</span>
+</a>
+</nav>
+<!-- Scoring Grid: Landscape 2-column -->
+<div class="flex-1 grid grid-cols-2 gap-px bg-outline-variant/10">
+<!-- Player 1 Score Block (Interactive) -->
+<button class="bg-surface-container-high group relative flex flex-col items-center justify-center transition-all duration-300 hover:bg-surface-bright active:scale-[0.98] outline-none">
+<!-- Background Decoration -->
+<div class="absolute inset-0 flex items-center justify-center opacity-[0.03] pointer-events-none overflow-hidden">
+<span class="material-symbols-outlined text-[300px]">sports_tennis</span>
+</div>
+<div class="absolute top-4 left-6 flex items-center gap-3">
+<span class="font-label text-[10px] font-black uppercase text-on-surface-variant tracking-widest">Player 1</span>
+<span class="material-symbols-outlined text-tertiary text-sm" style="font-variation-settings: 'FILL' 1;">stars</span>
+</div>
+<div class="text-center z-10">
+<div class="font-headline text-[160px] leading-none font-black text-primary drop-shadow-2xl tracking-tighter transition-transform group-hover:scale-110 group-active:scale-95">40</div>
+<span class="font-headline font-bold text-lg uppercase tracking-widest text-primary/40 block -mt-4">ALCARAZ</span>
+</div>
+<!-- Subtle Visual Feedback on Hover -->
+<div class="absolute bottom-6 opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-2 text-primary/60">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="font-label text-[10px] font-bold uppercase tracking-widest">Tap to Score</span>
+</div>
+</button>
+<!-- Player 2 Score Block (Interactive) -->
+<button class="bg-surface-container-low group relative flex flex-col items-center justify-center transition-all duration-300 hover:bg-surface-container-highest active:scale-[0.98] outline-none">
+<div class="absolute top-4 left-6">
+<span class="font-label text-[10px] font-black uppercase text-on-surface-variant tracking-widest">Player 2</span>
+</div>
+<div class="text-center z-10">
+<div class="font-headline text-[160px] leading-none font-black text-secondary/80 drop-shadow-2xl tracking-tighter transition-transform group-hover:scale-110 group-active:scale-95">15</div>
+<span class="font-headline font-bold text-lg uppercase tracking-widest text-on-surface-variant/40 block -mt-4">SINNER</span>
+</div>
+<!-- Subtle Visual Feedback on Hover -->
+<div class="absolute bottom-6 opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-2 text-secondary/60">
+<span class="material-symbols-outlined">add_circle</span>
+<span class="font-label text-[10px] font-bold uppercase tracking-widest">Tap to Score</span>
+</div>
+</button>
+</div>
+<!-- Undo Action: Floating Centered Bottom -->
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 z-40">
+<button class="bg-secondary-container/80 backdrop-blur-2xl border border-outline-variant/30 text-on-secondary-container px-10 py-3 rounded-full flex items-center gap-3 shadow-[0_8px_32px_rgba(0,0,0,0.5)] active:scale-90 transition-transform hover:bg-secondary-container">
+<span class="material-symbols-outlined text-xl">undo</span>
+<span class="font-headline font-bold uppercase text-xs tracking-[0.2em]">Undo Action</span>
+</button>
+</div>
+</main>
+<!-- Mobile Portrait Only Warning / Top Progress Bar (Visual fallback for mobile landscape) -->
+<div class="md:hidden fixed top-12 left-20 right-0 bg-surface-container-low px-4 py-2 border-b border-outline-variant/10 flex justify-between items-center z-40">
+<div class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-tighter">
+<span class="text-primary">ALC 6·2</span>
+<span class="text-on-surface">SIN 4·3</span>
+</div>
+<span class="text-[10px] font-bold text-tertiary uppercase flex items-center gap-1">
+<span class="w-1 h-1 rounded-full bg-tertiary"></span> LIVE
+  </span>
+</div>
+</body></html>

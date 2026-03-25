@@ -1,0 +1,962 @@
+/* ===================================================================
+   Court Monolith — Design System (Vanilla CSS)
+   Based on DESIGN.md: "The Kinetic Monolith"
+   =================================================================== */
+
+/* --- Design Tokens --- */
+:root {
+    /* Core */
+    --primary: #f4ffc6;
+    --primary-container: #d1fc00;
+    --primary-dim: #c7ef00;
+    --on-primary: #546600;
+    --background: #060e20;
+    --on-background: #dee5ff;
+    --on-surface: #dee5ff;
+    --on-surface-variant: #a3aac4;
+    --surface: #060e20;
+    --surface-dim: #060e20;
+    --surface-bright: #1f2b49;
+    --surface-container-lowest: #000000;
+    --surface-container-low: #091328;
+    --surface-container: #0f1930;
+    --surface-container-high: #141f38;
+    --surface-container-highest: #192540;
+    --surface-variant: #192540;
+    --outline: #6d758c;
+    --outline-variant: #40485d;
+    --secondary: #d8e3fb;
+    --secondary-dim: #cad5ed;
+    --secondary-container: #3c475a;
+    --on-secondary-container: #c5d1e8;
+    --tertiary: #ffeb9c;
+    --tertiary-container: #fcdc43;
+    --error: #ff7351;
+    --error-container: #b92902;
+
+    /* Spacing */
+    --sp-1: 0.25rem;
+    --sp-2: 0.5rem;
+    --sp-3: 1rem;
+    --sp-4: 1.5rem;
+    --sp-6: 2rem;
+    --sp-8: 3rem;
+    --sp-12: 4rem;
+    --sp-16: 5.5rem;
+
+    /* Radii */
+    --r-sm: 0.125rem;
+    --r-md: 0.25rem;
+    --r-lg: 0.5rem;
+    --r-xl: 0.75rem;
+    --r-full: 9999px;
+
+    /* Fonts */
+    --font-headline: 'Space Grotesk', sans-serif;
+    --font-body: 'Manrope', sans-serif;
+    --font-label: 'Inter', sans-serif;
+
+    /* Sizing */
+    --sidebar-w: 5rem;
+    --topbar-h: 3rem;
+}
+
+/* --- Reset --- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    background: var(--background);
+    color: var(--on-surface);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: inherit;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ===================================================================
+   CONNECT SCREEN — Landscape-first layout
+   =================================================================== */
+.connect-screen {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    background: var(--surface-container);
+}
+
+.connect-card {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* --- Left branding panel --- */
+.connect-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-3);
+    padding: var(--sp-6) var(--sp-4);
+    min-width: 220px;
+    width: 34%;
+    background: linear-gradient(160deg, var(--surface-container-high), var(--surface-container));
+    border-right: 1px solid var(--outline-variant);
+}
+
+.connect-icon {
+    font-size: 44px;
+    color: var(--primary-container);
+}
+
+.connect-title {
+    font-family: var(--font-headline);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    font-size: 1rem;
+    color: var(--primary);
+    text-align: center;
+}
+
+.connect-sub {
+    font-family: var(--font-label);
+    font-size: 0.7rem;
+    color: var(--on-surface-variant);
+    text-align: center;
+}
+
+.connect-btn {
+    width: 100%;
+    padding: 0.75rem;
+    font-family: var(--font-headline);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    border-radius: var(--r-xl);
+    background: linear-gradient(135deg, var(--primary), var(--primary-container));
+    color: var(--on-primary);
+    transition: transform 0.1s;
+    margin-top: var(--sp-3);
+}
+
+.connect-btn:active {
+    transform: scale(0.97);
+}
+
+/* --- Right config panel --- */
+.connect-form {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+    padding: var(--sp-4) var(--sp-4);
+    overflow-y: auto;
+}
+
+/* 2-column grid for top config fields */
+.config-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-2) var(--sp-3);
+}
+
+.connect-input {
+    width: 100%;
+    padding: 0.55rem 0.8rem;
+    font-size: 0.85rem;
+    font-family: var(--font-body);
+    border-radius: var(--r-lg);
+    border: 1px solid var(--outline-variant);
+    background: var(--surface-container-low);
+    color: var(--on-surface);
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.connect-input:focus {
+    border-color: var(--primary-dim);
+}
+
+/* --- Config Controls --- */
+.config-group {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.config-label {
+    font-family: var(--font-label);
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--on-surface-variant);
+}
+
+/* Toggle button group */
+.config-toggle {
+    display: flex;
+    gap: 0;
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    border: 1px solid var(--outline-variant);
+}
+
+.config-toggle__btn {
+    flex: 1;
+    padding: 0.45rem 0;
+    font-family: var(--font-headline);
+    font-weight: 700;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    background: var(--surface-container-low);
+    color: var(--on-surface-variant);
+    border: none;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+.config-toggle__btn:not(:last-child) {
+    border-right: 1px solid var(--outline-variant);
+}
+
+.config-toggle__btn:hover {
+    background: var(--surface-container-high);
+}
+
+.config-toggle__btn.active {
+    background: linear-gradient(135deg, var(--primary), var(--primary-container));
+    color: var(--on-primary);
+}
+
+/* Config hint */
+.config-hint {
+    font-family: var(--font-body);
+    font-size: 0.65rem;
+    color: var(--on-surface-variant);
+    opacity: 0.7;
+    margin-top: 0.1rem;
+}
+
+/* Dropdown select */
+.config-select {
+    width: 100%;
+    padding: 0.45rem 0.8rem;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    border-radius: var(--r-lg);
+    border: 1px solid var(--outline-variant);
+    background: var(--surface-container-low);
+    color: var(--on-surface);
+    outline: none;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23a3aac4' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    transition: border-color 0.2s;
+}
+
+.config-select:focus {
+    border-color: var(--primary-dim);
+}
+
+.config-select option {
+    background: var(--surface-container);
+    color: var(--on-surface);
+}
+
+/* Side-by-side row */
+.config-row {
+    width: 100%;
+    display: flex;
+    gap: var(--sp-2);
+}
+
+.config-group--half {
+    flex: 1;
+}
+
+/* Session ID row with regen button */
+.session-id-row {
+    display: flex;
+    gap: var(--sp-2);
+    width: 100%;
+}
+
+.session-id-row .connect-input {
+    flex: 1;
+    font-family: var(--font-headline);
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    color: var(--primary);
+    cursor: default;
+}
+
+.regen-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.8rem;
+    border-radius: var(--r-lg);
+    background: var(--surface-container-high);
+    border: 1px solid var(--outline-variant);
+    color: var(--primary);
+    transition: background 0.15s, transform 0.1s;
+}
+
+.regen-btn:hover {
+    background: var(--surface-bright);
+}
+
+.regen-btn:active {
+    transform: rotate(-180deg);
+}
+
+/* Location row tweaks */
+.config-row--loc {
+    align-items: flex-end;
+}
+
+.locate-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.8rem;
+    height: 2.8rem;
+    flex-shrink: 0;
+    border-radius: var(--r-lg);
+    background: var(--surface-container-high);
+    border: 1px solid var(--outline-variant);
+    color: var(--primary);
+    transition: background 0.15s, transform 0.1s;
+    margin-bottom: 0.05rem;
+}
+
+.locate-btn:hover {
+    background: var(--surface-bright);
+}
+
+.locate-btn:active {
+    transform: scale(0.9);
+}
+
+.locate-btn .material-symbols-outlined {
+    font-size: 1.2rem;
+}
+
+/* ===================================================================
+   SCOREBOARD SHELL
+   =================================================================== */
+.scoreboard {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+}
+
+/* --- Top App Bar --- */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--topbar-h);
+    padding: 0 var(--sp-4);
+    background: var(--surface-container-low);
+    border-bottom: 1px solid var(--surface-container-highest);
+    flex-shrink: 0;
+    z-index: 50;
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.topbar-logo-icon {
+    font-size: 1.25rem;
+    color: var(--primary-container);
+}
+
+.topbar-title {
+    font-family: var(--font-headline);
+    font-weight: 900;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--primary);
+}
+
+.topbar-center {
+    display: none;
+    /* shown on wider screens */
+    align-items: center;
+    gap: var(--sp-3);
+    background: rgba(15, 25, 48, 0.5);
+    padding: 0.3rem 1rem;
+    border-radius: var(--r-full);
+    border: 1px solid rgba(64, 72, 93, 0.2);
+}
+
+.topbar-progress-text {
+    font-family: var(--font-headline);
+    font-weight: 700;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--on-surface);
+}
+
+.topbar-action {
+    padding: 0.35rem;
+    border-radius: var(--r-lg);
+    color: var(--primary);
+    transition: background 0.15s;
+}
+
+.topbar-action:hover {
+    background: var(--surface-container-high);
+}
+
+.topbar-action .material-symbols-outlined {
+    font-size: 1.25rem;
+}
+
+/* Live Badge */
+.live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-family: var(--font-label);
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--tertiary);
+}
+
+.live-badge--sm {
+    font-size: 0.55rem;
+}
+
+.live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--tertiary);
+    animation: pulse-dot 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.4;
+        transform: scale(0.7);
+    }
+}
+
+/* --- Court Layout (sidebar + grid) --- */
+.court-layout {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+    position: relative;
+}
+
+/* --- Sidebar --- */
+.sidebar {
+    width: var(--sidebar-w);
+    background: var(--surface-container-low);
+    border-right: 1px solid var(--surface-container-highest);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--sp-4) 0;
+    gap: var(--sp-6);
+    flex-shrink: 0;
+}
+
+.sidebar-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: var(--r-xl);
+    transition: all 0.15s;
+    color: var(--secondary);
+    opacity: 0.5;
+}
+
+.sidebar-item:hover {
+    opacity: 0.85;
+}
+
+.sidebar-item.active {
+    opacity: 1;
+    background: var(--primary);
+    color: var(--background);
+}
+
+.sidebar-item .material-symbols-outlined {
+    font-size: 1.4rem;
+}
+
+.sidebar-label {
+    font-family: var(--font-headline);
+    font-size: 0.45rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-top: 0.15rem;
+}
+
+/* --- Scoring Grid --- */
+.scoring-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(64, 72, 93, 0.1);
+}
+
+/* --- Player Block --- */
+.player-block {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    outline: none;
+    transition: background 0.3s, transform 0.15s;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.player-block:active {
+    transform: scale(0.98);
+}
+
+/* P1 variant */
+.player-block--p1 {
+    background: var(--surface-container-high);
+}
+
+.player-block--p1:hover {
+    background: var(--surface-bright);
+}
+
+.player-block--p1 .player-block__points {
+    color: var(--primary);
+}
+
+.player-block--p1 .player-block__name {
+    color: rgba(244, 255, 198, 0.35);
+}
+
+.player-block--p1 .player-block__hover-hint {
+    color: rgba(244, 255, 198, 0.55);
+}
+
+/* P2 variant */
+.player-block--p2 {
+    background: var(--surface-container-low);
+}
+
+.player-block--p2:hover {
+    background: var(--surface-container-highest);
+}
+
+.player-block--p2 .player-block__points {
+    color: rgba(216, 227, 251, 0.8);
+}
+
+.player-block--p2 .player-block__name {
+    color: rgba(163, 170, 196, 0.4);
+}
+
+.player-block--p2 .player-block__hover-hint {
+    color: rgba(216, 227, 251, 0.55);
+}
+
+/* Background decoration */
+.player-block__bg-icon {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    opacity: 0.03;
+    overflow: hidden;
+}
+
+.player-block__bg-icon .material-symbols-outlined {
+    font-size: 300px;
+}
+
+/* Meta row (label + serve) */
+.player-block__meta {
+    position: absolute;
+    top: 1rem;
+    left: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.player-block__label {
+    font-family: var(--font-label);
+    font-size: 0.6rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--on-surface-variant);
+}
+
+.player-block__serve-icon {
+    font-size: 0.85rem;
+    color: var(--tertiary);
+    font-variation-settings: 'FILL' 1;
+}
+
+/* Score area */
+.player-block__score-wrap {
+    text-align: center;
+    z-index: 1;
+}
+
+.player-block__points {
+    font-family: var(--font-headline);
+    font-size: clamp(5rem, 18vw, 10rem);
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    transition: transform 0.15s;
+    filter: drop-shadow(0 4px 24px rgba(0, 0, 0, 0.35));
+}
+
+.player-block:hover .player-block__points {
+    transform: scale(1.08);
+}
+
+.player-block:active .player-block__points {
+    transform: scale(0.95);
+}
+
+.player-block__name {
+    display: block;
+    font-family: var(--font-headline);
+    font-weight: 700;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-top: -0.3rem;
+}
+
+/* Game / Set info */
+.player-block__game-info {
+    position: absolute;
+    bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-label);
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: var(--on-surface-variant);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.player-block__games,
+.player-block__sets {
+    font-family: var(--font-headline);
+    font-weight: 900;
+    font-size: 0.85rem;
+    color: var(--on-surface);
+}
+
+.player-block__separator {
+    opacity: 0.3;
+}
+
+/* Hover hint */
+.player-block__hover-hint {
+    position: absolute;
+    bottom: 3.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    opacity: 0;
+    transition: opacity 0.25s;
+    font-family: var(--font-label);
+    font-size: 0.55rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+}
+
+.player-block:hover .player-block__hover-hint {
+    opacity: 1;
+}
+
+/* ===================================================================
+   FLOATING UNDO
+   =================================================================== */
+.undo-float {
+    position: fixed;
+    bottom: var(--sp-6);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 40;
+}
+
+.undo-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.75rem 2.5rem;
+    border-radius: var(--r-full);
+    background: rgba(60, 71, 90, 0.8);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(64, 72, 93, 0.3);
+    color: var(--on-secondary-container);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    transition: transform 0.1s, background 0.2s;
+}
+
+.undo-btn:hover {
+    background: var(--secondary-container);
+}
+
+.undo-btn:active {
+    transform: scale(0.9);
+}
+
+.undo-btn .material-symbols-outlined {
+    font-size: 1.2rem;
+}
+
+.undo-btn__text {
+    font-family: var(--font-headline);
+    font-weight: 700;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+}
+
+/* ===================================================================
+   MOBILE COMPACT PROGRESS BAR
+   =================================================================== */
+.mobile-progress {
+    display: none;
+    position: fixed;
+    top: var(--topbar-h);
+    left: var(--sidebar-w);
+    right: 0;
+    height: 2rem;
+    background: var(--surface-container-low);
+    border-bottom: 1px solid rgba(64, 72, 93, 0.1);
+    padding: 0 var(--sp-3);
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-headline);
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--on-surface);
+    z-index: 40;
+}
+
+/* ===================================================================
+   RESPONSIVE
+   =================================================================== */
+
+/* Show inline progress in header on wider screens */
+@media (min-width: 768px) {
+    .topbar-center {
+        display: flex;
+    }
+}
+
+/* Show mobile progress bar on narrow */
+@media (max-width: 767px) {
+    .mobile-progress {
+        display: flex;
+    }
+}
+
+/* Portrait phones: stack vertically */
+@media (max-width: 600px) and (orientation: portrait) {
+    .sidebar {
+        display: none;
+    }
+
+    .court-layout {
+        flex-direction: column;
+    }
+
+    .scoring-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 1fr;
+    }
+
+    .mobile-progress {
+        left: 0;
+    }
+
+    .player-block__points {
+        font-size: clamp(4rem, 22vw, 8rem);
+    }
+}
+
+/* Very small landscape */
+@media (max-height: 420px) {
+    .topbar {
+        height: 2.5rem;
+    }
+
+    .player-block__points {
+        font-size: clamp(3rem, 14vw, 6rem);
+    }
+
+    .player-block__game-info {
+        bottom: 0.5rem;
+    }
+
+    .undo-float {
+        bottom: 0.5rem;
+    }
+
+    .undo-btn {
+        padding: 0.5rem 1.8rem;
+    }
+
+    /* Compact connect for very short screens */
+    .connect-brand {
+        padding: var(--sp-3) var(--sp-2);
+        gap: var(--sp-2);
+        min-width: 180px;
+    }
+
+    .connect-icon {
+        font-size: 32px;
+    }
+
+    .connect-title {
+        font-size: 0.8rem;
+    }
+
+    .connect-sub {
+        font-size: 0.6rem;
+    }
+
+    .connect-btn {
+        padding: 0.5rem;
+        font-size: 0.75rem;
+    }
+
+    .connect-form {
+        padding: var(--sp-2) var(--sp-3);
+        gap: var(--sp-1);
+    }
+
+    .config-grid {
+        gap: var(--sp-1) var(--sp-2);
+    }
+
+    .config-label {
+        font-size: 0.55rem;
+    }
+
+    .config-toggle__btn {
+        padding: 0.3rem 0;
+        font-size: 0.6rem;
+    }
+
+    .connect-input {
+        padding: 0.35rem 0.6rem;
+        font-size: 0.75rem;
+    }
+
+    .config-select {
+        padding: 0.35rem 0.6rem;
+        font-size: 0.75rem;
+    }
+}
+
+/* Portrait phones: stack connect card vertically */
+@media (max-width: 600px) and (orientation: portrait) {
+    .connect-card {
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+    }
+
+    .connect-brand {
+        width: 100%;
+        min-width: unset;
+        padding: var(--sp-4) var(--sp-3);
+        border-right: none;
+        border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .connect-form {
+        padding: var(--sp-3);
+    }
+
+    .config-grid {
+        grid-template-columns: 1fr;
+    }
+}

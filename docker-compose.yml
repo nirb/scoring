@@ -1,0 +1,24 @@
+version: '3.8'
+services:
+  app:
+    image: node:18
+    working_dir: /usr/src/app
+    volumes:
+      - ./webApp:/usr/src/app
+    ports:
+      - "3000:3000"
+    command: ["node","server.js"]
+    environment:
+      - PORT=3000
+      - MONGO_URI=mongodb://mongo:27017/scoring
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo:6
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:

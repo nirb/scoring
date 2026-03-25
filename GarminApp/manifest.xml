@@ -1,0 +1,5 @@
+<manifest>
+  <application id="com.example.scoring" version="1.0.0">
+    <name>ScoringWatch</name>
+  </application>
+</manifest>
