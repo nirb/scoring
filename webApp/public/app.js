@@ -4,13 +4,41 @@
 
 const $ = id => document.getElementById(id);
 
-const connectScreen = $('connectScreen');
-const connectBtn = $('connectBtn');
-const sessionIdEl = $('sessionId');
+/* ---------- Firebase Configuration ---------- */
+// TODO: Replace with your Firebase project config
+const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT.firebaseapp.com",
+    projectId: "YOUR_PROJECT_ID",
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+
+/* ---------- Screen elements ---------- */
+const authScreen = $('authScreen');
+const dashboardScreen = $('dashboardScreen');
 const scoreboard = $('scoreboard');
+const newGameModal = $('newGameModal');
 const undoBtn = $('undo');
 const shareBtn = $('shareBtn');
 const modeSelect = $('modeSelect');
+const backToDash = $('backToDash');
+
+/* ---------- Auth elements ---------- */
+const googleBtn = $('googleBtn');
+const appleBtn = $('appleBtn');
+const facebookBtn = $('facebookBtn');
+const logoutBtn = $('logoutBtn');
+const userAvatar = $('userAvatar');
+const userNameEl = $('userName');
+
+/* ---------- Dashboard elements ---------- */
+const newGameBtn = $('newGameBtn');
+const activeGameSection = $('activeGameSection');
+const activeGameCard = $('activeGameCard');
+const gameHistoryEl = $('gameHistory');
+const startGameBtn = $('startGameBtn');
+const closeModalBtn = $('closeModalBtn');
 
 /* ---------- Config toggle logic ---------- */
 function initToggle(groupId) {
@@ -38,73 +66,21 @@ document.querySelectorAll('#sportToggle .config-toggle__btn').forEach(b =>
     b.addEventListener('click', () => setTimeout(updateGpVisibility, 0))
 );
 
-const countryInput = $('countryInput');
-const cityInput = $('cityInput');
-const regenerateBtn = $('regenerateBtn');
-const locateBtn = $('locateBtn');
-
-/* ---------- Geolocation auto-detect ---------- */
-function detectLocation() {
-    if (!navigator.geolocation) { console.warn('Geolocation not supported'); return; }
-    navigator.geolocation.getCurrentPosition(
-        async (pos) => {
-            try {
-                const { latitude, longitude } = pos.coords;
-                const res = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${latitude}&lon=${longitude}&format=json&accept-language=en`, {
-                    headers: { 'User-Agent': 'CourtMonolith/1.0' }
-                });
-                const data = await res.json();
-                const addr = data.address || {};
-                const country = addr.country_code ? addr.country_code.toUpperCase() : '';
-                const city = addr.city || addr.town || addr.village || addr.county || '';
-                if (country && countryInput) { countryInput.value = country; countryInput.placeholder = 'e.g. IL'; }
-                if (city && cityInput) { cityInput.value = city; cityInput.placeholder = 'e.g. Tel Aviv'; }
-                generateSessionId();
-            } catch (err) {
-                console.warn('Reverse geocoding failed', err);
-                if (countryInput) countryInput.placeholder = 'e.g. Isr';
-                if (cityInput) cityInput.placeholder = 'e.g. TLV';
-            }
-        },
-        (err) => {
-            console.warn('Geolocation denied', err);
-            if (countryInput) countryInput.placeholder = 'e.g. Isr';
-            if (cityInput) cityInput.placeholder = 'e.g. TLV';
-        },
-        { enableHighAccuracy: false, timeout: 8000 }
-    );
-}
-
-// Auto-detect on page load
-detectLocation();
-if (locateBtn) locateBtn.addEventListener('click', detectLocation);
+/* ---------- Current user state ---------- */
+let currentUser = null;
+let currentSessionId = null;
 
 /* ---------- Session ID generator ---------- */
-const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-
-function generateSessionId() {
-    const sport = (document.querySelector('#sportToggle .active')?.dataset.value || 'padel')[0].toUpperCase(); // P or T
+function generateSessionId(uid) {
     const now = new Date();
-    const day = DAYS[now.getDay()];
+    const yy = String(now.getFullYear()).slice(2);
+    const mo = String(now.getMonth() + 1).padStart(2, '0');
+    const dd = String(now.getDate()).padStart(2, '0');
     const hh = String(now.getHours()).padStart(2, '0');
     const mm = String(now.getMinutes()).padStart(2, '0');
-    const country = (countryInput.value.trim() || 'XX').replace(/\s+/g, '');
-    const city = (cityInput.value.trim() || 'XX').replace(/\s+/g, '');
-    const rand = String(Math.floor(1000 + Math.random() * 9000)); // 4-digit
-    const id = `${sport}-${day}-${hh}${mm}-${country}-${city}-${rand}`;
-    sessionIdEl.value = id;
+    const ss = String(now.getSeconds()).padStart(2, '0');
+    return `${uid}-${yy}${mo}${dd}-${hh}${mm}${ss}`;
 }
-
-// Regenerate on any config change
-function onConfigChange() { generateSessionId(); }
-
-document.querySelectorAll('#sportToggle .config-toggle__btn').forEach(b => b.addEventListener('click', onConfigChange));
-if (countryInput) countryInput.addEventListener('input', onConfigChange);
-if (cityInput) cityInput.addEventListener('input', onConfigChange);
-if (regenerateBtn) regenerateBtn.addEventListener('click', generateSessionId);
-
-// Generate initial ID on page load
-generateSessionId();
 
 function getConfig() {
     const sport = document.querySelector('#sportToggle .active')?.dataset.value || 'padel';
@@ -114,6 +90,155 @@ function getConfig() {
     return { sport, bestOf, mode, goldenPoint };
 }
 
+/* ---------- Screen navigation ---------- */
+function showScreen(screen) {
+    authScreen.classList.add('hidden');
+    dashboardScreen.classList.add('hidden');
+    scoreboard.classList.add('hidden');
+    screen.classList.remove('hidden');
+}
+
+/* ===================================================================
+   AUTHENTICATION
+   =================================================================== */
+googleBtn.addEventListener('click', () => {
+    const provider = new firebase.auth.GoogleAuthProvider();
+    auth.signInWithPopup(provider).catch(err => console.error('Google sign-in error', err));
+});
+
+appleBtn.addEventListener('click', () => {
+    const provider = new firebase.auth.OAuthProvider('apple.com');
+    auth.signInWithPopup(provider).catch(err => console.error('Apple sign-in error', err));
+});
+
+facebookBtn.addEventListener('click', () => {
+    const provider = new firebase.auth.FacebookAuthProvider();
+    auth.signInWithPopup(provider).catch(err => console.error('Facebook sign-in error', err));
+});
+
+logoutBtn.addEventListener('click', () => {
+    auth.signOut();
+});
+
+auth.onAuthStateChanged(user => {
+    if (user) {
+        currentUser = { uid: user.uid, name: user.displayName || 'Player', photo: user.photoURL };
+        userNameEl.textContent = currentUser.name;
+        if (currentUser.photo) {
+            userAvatar.src = currentUser.photo;
+            userAvatar.style.display = '';
+        } else {
+            userAvatar.style.display = 'none';
+        }
+        showScreen(dashboardScreen);
+        loadDashboard();
+    } else {
+        currentUser = null;
+        if (ws) { ws.close(); ws = null; }
+        showScreen(authScreen);
+    }
+});
+
+/* ===================================================================
+   DASHBOARD
+   =================================================================== */
+async function loadDashboard() {
+    if (!currentUser) return;
+    try {
+        const res = await fetch(`/api/games?userId=${encodeURIComponent(currentUser.uid)}`);
+        const games = await res.json();
+
+        const active = games.filter(g => g.status === 'active');
+        const history = games.filter(g => g.status !== 'active');
+
+        // Active game
+        if (active.length > 0) {
+            const g = active[0];
+            activeGameSection.classList.remove('hidden');
+            activeGameCard.innerHTML = renderGameCard(g, true);
+            activeGameCard.onclick = () => joinGame(g.sessionId, g.config);
+        } else {
+            activeGameSection.classList.add('hidden');
+        }
+
+        // History
+        if (history.length > 0) {
+            gameHistoryEl.innerHTML = history.map(g =>
+                `<div class="game-card" data-sid="${g.sessionId}">${renderGameCardInner(g, false)}</div>`
+            ).join('');
+            gameHistoryEl.querySelectorAll('.game-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const sid = card.dataset.sid;
+                    const game = history.find(g => g.sessionId === sid);
+                    if (game) joinGame(sid, game.config);
+                });
+            });
+        } else {
+            gameHistoryEl.innerHTML = '<p class="empty-state">No games yet — start your first match!</p>';
+        }
+    } catch (err) {
+        console.error('Failed to load dashboard', err);
+    }
+}
+
+function renderGameCard(game, isActive) {
+    return `<div class="game-card ${isActive ? 'game-card--active' : ''}" style="border:none;padding:0">
+        ${renderGameCardInner(game, isActive)}
+    </div>`;
+}
+
+function renderGameCardInner(game, isActive) {
+    const sport = game.config?.sport || 'padel';
+    const mode = game.config?.mode || 'doubles';
+    const sets = game.sets || [0, 0];
+    const games = game.games || [0, 0];
+    const date = new Date(game.createdAt);
+    const dateStr = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    return `
+        <div class="game-card__info">
+            <span class="game-card__sport">${sport} · ${mode}${isActive ? ' · LIVE' : ''}</span>
+            <span class="game-card__score">Sets ${sets[0]}–${sets[1]}  ·  Games ${games[0]}–${games[1]}</span>
+            <span class="game-card__date">${dateStr}</span>
+        </div>
+        <span class="material-symbols-outlined game-card__arrow">chevron_right</span>
+    `;
+}
+
+/* ---------- New Game Modal ---------- */
+newGameBtn.addEventListener('click', () => {
+    newGameModal.classList.remove('hidden');
+});
+
+closeModalBtn.addEventListener('click', () => {
+    newGameModal.classList.add('hidden');
+});
+
+newGameModal.addEventListener('click', e => {
+    if (e.target === newGameModal) newGameModal.classList.add('hidden');
+});
+
+startGameBtn.addEventListener('click', async () => {
+    if (!currentUser) return;
+    const config = getConfig();
+    const sessionId = generateSessionId(currentUser.uid);
+
+    try {
+        const res = await fetch('/api/games', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ sessionId, userId: currentUser.uid, config })
+        });
+        if (!res.ok) { alert('Failed to create game'); return; }
+        newGameModal.classList.add('hidden');
+        joinGame(sessionId, config);
+    } catch (err) {
+        console.error('Failed to create game', err);
+    }
+});
+
+/* ===================================================================
+   SCOREBOARD
+   =================================================================== */
 const pointsEls = [$('points0'), $('points1')];
 const gamesEls = [$('games0'), $('games1')];
 const setsEls = [$('sets0'), $('sets1')];
@@ -134,7 +259,7 @@ function pointLabel(pc, other, tiebreak, sport, deuceCount, goldenPoint) {
     const isGP = isPadel && goldenPoint && deuceCount >= 2;
     if (pc >= 3 && other >= 3) {
         if (pc === other) return isGP ? 'GP' : 'Deuce';
-        if (pc > other) return 'Ad';  // In GP mode this state won't occur (game already won)
+        if (pc > other) return 'Ad';
         return '40';
     }
     return labels[pc] || '0';
@@ -165,7 +290,6 @@ function updateUI() {
     setsEls[0].textContent = state.sets[0];
     setsEls[1].textContent = state.sets[1];
 
-    // Update player/team labels based on mode
     const isDoubles = state.config && state.config.mode === 'doubles';
     const tags = isDoubles ? ['Team A', 'Team B'] : ['Player 1', 'Player 2'];
     const shortTags = isDoubles ? ['A', 'B'] : ['P1', 'P2'];
@@ -174,7 +298,6 @@ function updateUI() {
     if (nameEls[0]) nameEls[0].textContent = tags[0].toUpperCase();
     if (nameEls[1]) nameEls[1].textContent = tags[1].toUpperCase();
 
-    // Progress bar text
     const prog = `${shortTags[0]} ${state.sets[0]}·${state.games[0]}  —  ${shortTags[1]} ${state.sets[1]}·${state.games[1]}`;
     if (progressText) progressText.textContent = prog;
     if (mobileProgressText) mobileProgressText.textContent = prog;
@@ -186,15 +309,15 @@ function send(action, payload = {}) {
     ws.send(JSON.stringify({ action, payload }));
 }
 
-connectBtn.addEventListener('click', () => {
-    const id = sessionIdEl.value.trim();
-    if (id.length < 4) { alert('Session ID must be at least 4 characters'); return; }
+function joinGame(sessionId, config) {
+    currentSessionId = sessionId;
+    if (ws) { ws.close(); ws = null; }
+
     const proto = location.protocol === 'https:' ? 'wss' : 'ws';
     ws = new WebSocket(`${proto}://${location.host}`);
     ws.addEventListener('open', () => {
-        send('join', { id, config: getConfig() });
-        connectScreen.classList.add('hidden');
-        scoreboard.classList.remove('hidden');
+        send('join', { id: sessionId, userId: currentUser?.uid, config });
+        showScreen(scoreboard);
     });
     ws.addEventListener('message', e => {
         const msg = JSON.parse(e.data);
@@ -204,14 +327,14 @@ connectBtn.addEventListener('click', () => {
         }
     });
     ws.addEventListener('close', () => {
-        connectScreen.classList.remove('hidden');
-        scoreboard.classList.add('hidden');
+        // Don't auto-navigate — user uses back button
     });
-});
+}
 
-/* Also allow Enter key to connect */
-sessionIdEl.addEventListener('keydown', e => {
-    if (e.key === 'Enter') connectBtn.click();
+/* ---------- Back to dashboard ---------- */
+backToDash.addEventListener('click', () => {
+    showScreen(dashboardScreen);
+    loadDashboard();
 });
 
 /* ---------- Scoring (tap player block) ---------- */

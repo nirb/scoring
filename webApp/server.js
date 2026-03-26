@@ -7,10 +7,50 @@ const app = express();
 const server = http.createServer(app);
 const wss = new WebSocket.Server({ server });
 
+app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
 // In-memory simple session store. Replace with DB-backed store later.
 const sessions = new Map();
+
+/* ---------- REST API for dashboard ---------- */
+
+// Get all games for a user
+app.get('/api/games', (req, res) => {
+    const userId = req.query.userId;
+    if (!userId) return res.status(400).json({ error: 'userId required' });
+    const games = [];
+    for (const [id, sess] of sessions) {
+        if (sess.userId === userId) {
+            games.push({
+                sessionId: id,
+                config: sess.state.config,
+                sets: sess.state.sets,
+                games: sess.state.games,
+                pointCounts: sess.state.pointCounts,
+                createdAt: sess.createdAt,
+                status: sess.status || 'active'
+            });
+        }
+    }
+    games.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    res.json(games);
+});
+
+// Create a new game
+app.post('/api/games', (req, res) => {
+    const { sessionId, userId, config } = req.body;
+    if (!sessionId || !userId) return res.status(400).json({ error: 'sessionId and userId required' });
+    if (sessions.has(sessionId)) return res.status(409).json({ error: 'Game already exists' });
+    sessions.set(sessionId, {
+        state: makeInitialState(config),
+        sockets: new Set(),
+        createdAt: new Date(),
+        userId,
+        status: 'active'
+    });
+    res.json({ sessionId });
+});
 
 function makeInitialState(config) {
     return {
@@ -48,7 +88,8 @@ wss.on('connection', (ws) => {
             const { action, payload } = JSON.parse(raw);
             if (action === 'join') {
                 const id = payload.id;
-                if (!sessions.has(id)) sessions.set(id, { state: makeInitialState(payload.config), sockets: new Set(), createdAt: new Date() });
+                const userId = payload.userId;
+                if (!sessions.has(id)) sessions.set(id, { state: makeInitialState(payload.config), sockets: new Set(), createdAt: new Date(), userId: userId || null, status: 'active' });
                 const sess = sessions.get(id);
                 sess.sockets.add(ws);
                 ws._sessionId = id;

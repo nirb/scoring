@@ -106,59 +106,351 @@ a {
 }
 
 /* ===================================================================
-   CONNECT SCREEN — Landscape-first layout
+   AUTH SCREEN
    =================================================================== */
-.connect-screen {
+.auth-screen {
     height: 100vh;
     width: 100vw;
     display: flex;
+    align-items: center;
+    justify-content: center;
     background: var(--surface-container);
 }
 
-.connect-card {
-    display: flex;
-    flex-direction: row;
-    align-items: stretch;
-    gap: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-}
-
-/* --- Left branding panel --- */
-.connect-brand {
+.auth-card {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: var(--sp-3);
-    padding: var(--sp-6) var(--sp-4);
-    min-width: 220px;
-    width: 34%;
-    background: linear-gradient(160deg, var(--surface-container-high), var(--surface-container));
-    border-right: 1px solid var(--outline-variant);
+    gap: var(--sp-4);
+    padding: var(--sp-8) var(--sp-6);
+    background: var(--surface-container-high);
+    border-radius: var(--r-xl);
+    border: 1px solid var(--outline-variant);
+    width: 100%;
+    max-width: 400px;
+    margin: var(--sp-3);
 }
 
-.connect-icon {
-    font-size: 44px;
+.auth-icon {
+    font-size: 52px;
     color: var(--primary-container);
 }
 
-.connect-title {
+.auth-title {
     font-family: var(--font-headline);
     font-weight: 900;
     text-transform: uppercase;
     letter-spacing: 0.25em;
-    font-size: 1rem;
+    font-size: 1.2rem;
     color: var(--primary);
     text-align: center;
 }
 
-.connect-sub {
+.auth-sub {
     font-family: var(--font-label);
-    font-size: 0.7rem;
+    font-size: 0.8rem;
     color: var(--on-surface-variant);
     text-align: center;
+}
+
+.auth-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+    width: 100%;
+    margin-top: var(--sp-2);
+}
+
+.auth-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.8rem 1rem;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-radius: var(--r-lg);
+    border: 1px solid var(--outline-variant);
+    transition: background 0.15s, transform 0.1s;
+    cursor: pointer;
+}
+
+.auth-btn:active {
+    transform: scale(0.97);
+}
+
+.auth-btn--google {
+    background: #fff;
+    color: #3c4043;
+}
+
+.auth-btn--google:hover {
+    background: #f1f3f4;
+}
+
+.auth-btn--apple {
+    background: #000;
+    color: #fff;
+    border-color: #333;
+}
+
+.auth-btn--apple:hover {
+    background: #1a1a1a;
+}
+
+.auth-btn--facebook {
+    background: #1877F2;
+    color: #fff;
+    border-color: #1877F2;
+}
+
+.auth-btn--facebook:hover {
+    background: #166fe5;
+}
+
+/* ===================================================================
+   DASHBOARD
+   =================================================================== */
+.dashboard {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+}
+
+.topbar-right-dash {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.user-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid var(--primary-dim);
+}
+
+.user-name {
+    font-family: var(--font-label);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--on-surface);
+}
+
+.logout-btn {
+    padding: 0.3rem;
+    border-radius: var(--r-lg);
+    color: var(--on-surface-variant);
+    transition: background 0.15s, color 0.15s;
+}
+
+.logout-btn:hover {
+    background: var(--surface-container-high);
+    color: var(--error);
+}
+
+.logout-btn .material-symbols-outlined {
+    font-size: 1.2rem;
+}
+
+.dashboard-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--sp-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+    max-width: 640px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.dash-section__title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-headline);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--on-surface-variant);
+    margin-bottom: var(--sp-2);
+}
+
+.dash-section__title .material-symbols-outlined {
+    font-size: 1.1rem;
+    color: var(--primary-dim);
+}
+
+/* New Game button */
+.new-game-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    width: 100%;
+    padding: 1rem;
+    font-family: var(--font-headline);
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    border-radius: var(--r-xl);
+    background: linear-gradient(135deg, var(--primary), var(--primary-container));
+    color: var(--on-primary);
+    transition: transform 0.1s;
+    border: none;
+    cursor: pointer;
+}
+
+.new-game-btn:active {
+    transform: scale(0.97);
+}
+
+.new-game-btn .material-symbols-outlined {
+    font-size: 1.3rem;
+}
+
+/* Game cards */
+.game-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--sp-3);
+    background: var(--surface-container-high);
+    border-radius: var(--r-xl);
+    border: 1px solid var(--outline-variant);
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+}
+
+.game-card:hover {
+    background: var(--surface-bright);
+}
+
+.game-card:active {
+    transform: scale(0.98);
+}
+
+.game-card--active {
+    border-color: var(--primary-dim);
+    background: var(--surface-container-highest);
+}
+
+.game-card__info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.game-card__sport {
+    font-family: var(--font-label);
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--primary-dim);
+}
+
+.game-card__score {
+    font-family: var(--font-headline);
+    font-size: 1.1rem;
+    font-weight: 900;
+    color: var(--on-surface);
+}
+
+.game-card__date {
+    font-family: var(--font-label);
+    font-size: 0.6rem;
+    color: var(--on-surface-variant);
+}
+
+.game-card__arrow {
+    color: var(--on-surface-variant);
+    font-size: 1.2rem;
+}
+
+.game-history {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+}
+
+.empty-state {
+    text-align: center;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    color: var(--on-surface-variant);
+    padding: var(--sp-6) 0;
+    opacity: 0.6;
+}
+
+/* ===================================================================
+   MODAL
+   =================================================================== */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.modal-card {
+    background: var(--surface-container-high);
+    border-radius: var(--r-xl);
+    border: 1px solid var(--outline-variant);
+    width: 100%;
+    max-width: 460px;
+    margin: var(--sp-3);
+    overflow: hidden;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--sp-3) var(--sp-4);
+    border-bottom: 1px solid var(--outline-variant);
+}
+
+.modal-title {
+    font-family: var(--font-headline);
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--on-surface);
+}
+
+.modal-close {
+    padding: 0.3rem;
+    border-radius: var(--r-lg);
+    color: var(--on-surface-variant);
+    transition: background 0.15s;
+}
+
+.modal-close:hover {
+    background: var(--surface-bright);
+}
+
+.modal-body {
+    padding: var(--sp-4);
+}
+
+.modal-footer {
+    padding: var(--sp-3) var(--sp-4);
+    border-top: 1px solid var(--outline-variant);
 }
 
 .connect-btn {
@@ -180,38 +472,13 @@ a {
     transform: scale(0.97);
 }
 
-/* --- Right config panel --- */
-.connect-form {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: var(--sp-2);
-    padding: var(--sp-4) var(--sp-4);
-    overflow-y: auto;
-}
+/* --- Config Controls (used in modal) --- */
 
-/* 2-column grid for top config fields */
+/* 2-column grid for config fields */
 .config-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: var(--sp-2) var(--sp-3);
-}
-
-.connect-input {
-    width: 100%;
-    padding: 0.55rem 0.8rem;
-    font-size: 0.85rem;
-    font-family: var(--font-body);
-    border-radius: var(--r-lg);
-    border: 1px solid var(--outline-variant);
-    background: var(--surface-container-low);
-    color: var(--on-surface);
-    outline: none;
-    transition: border-color 0.2s;
-}
-
-.connect-input:focus {
-    border-color: var(--primary-dim);
 }
 
 /* --- Config Controls --- */
@@ -304,85 +571,6 @@ a {
 .config-select option {
     background: var(--surface-container);
     color: var(--on-surface);
-}
-
-/* Side-by-side row */
-.config-row {
-    width: 100%;
-    display: flex;
-    gap: var(--sp-2);
-}
-
-.config-group--half {
-    flex: 1;
-}
-
-/* Session ID row with regen button */
-.session-id-row {
-    display: flex;
-    gap: var(--sp-2);
-    width: 100%;
-}
-
-.session-id-row .connect-input {
-    flex: 1;
-    font-family: var(--font-headline);
-    font-size: 0.75rem;
-    letter-spacing: 0.05em;
-    color: var(--primary);
-    cursor: default;
-}
-
-.regen-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.8rem;
-    border-radius: var(--r-lg);
-    background: var(--surface-container-high);
-    border: 1px solid var(--outline-variant);
-    color: var(--primary);
-    transition: background 0.15s, transform 0.1s;
-}
-
-.regen-btn:hover {
-    background: var(--surface-bright);
-}
-
-.regen-btn:active {
-    transform: rotate(-180deg);
-}
-
-/* Location row tweaks */
-.config-row--loc {
-    align-items: flex-end;
-}
-
-.locate-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.8rem;
-    height: 2.8rem;
-    flex-shrink: 0;
-    border-radius: var(--r-lg);
-    background: var(--surface-container-high);
-    border: 1px solid var(--outline-variant);
-    color: var(--primary);
-    transition: background 0.15s, transform 0.1s;
-    margin-bottom: 0.05rem;
-}
-
-.locate-btn:hover {
-    background: var(--surface-bright);
-}
-
-.locate-btn:active {
-    transform: scale(0.9);
-}
-
-.locate-btn .material-symbols-outlined {
-    font-size: 1.2rem;
 }
 
 /* ===================================================================
@@ -574,6 +762,7 @@ a {
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    padding: 8px;
     overflow: hidden;
     outline: none;
     transition: background 0.3s, transform 0.15s;
@@ -670,13 +859,19 @@ a {
 
 /* Score area */
 .player-block__score-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
     text-align: center;
     z-index: 1;
 }
 
 .player-block__points {
     font-family: var(--font-headline);
-    font-size: clamp(5rem, 18vw, 10rem);
+    font-size: min(42vw, 55vh);
     line-height: 1;
     font-weight: 900;
     letter-spacing: -0.04em;
@@ -696,7 +891,7 @@ a {
     display: block;
     font-family: var(--font-headline);
     font-weight: 700;
-    font-size: 1rem;
+    font-size: min(5vw, 6vh);
     text-transform: uppercase;
     letter-spacing: 0.2em;
     margin-top: -0.3rem;
@@ -882,80 +1077,10 @@ a {
     .undo-btn {
         padding: 0.5rem 1.8rem;
     }
-
-    /* Compact connect for very short screens */
-    .connect-brand {
-        padding: var(--sp-3) var(--sp-2);
-        gap: var(--sp-2);
-        min-width: 180px;
-    }
-
-    .connect-icon {
-        font-size: 32px;
-    }
-
-    .connect-title {
-        font-size: 0.8rem;
-    }
-
-    .connect-sub {
-        font-size: 0.6rem;
-    }
-
-    .connect-btn {
-        padding: 0.5rem;
-        font-size: 0.75rem;
-    }
-
-    .connect-form {
-        padding: var(--sp-2) var(--sp-3);
-        gap: var(--sp-1);
-    }
-
-    .config-grid {
-        gap: var(--sp-1) var(--sp-2);
-    }
-
-    .config-label {
-        font-size: 0.55rem;
-    }
-
-    .config-toggle__btn {
-        padding: 0.3rem 0;
-        font-size: 0.6rem;
-    }
-
-    .connect-input {
-        padding: 0.35rem 0.6rem;
-        font-size: 0.75rem;
-    }
-
-    .config-select {
-        padding: 0.35rem 0.6rem;
-        font-size: 0.75rem;
-    }
 }
 
-/* Portrait phones: stack connect card vertically */
+/* Portrait phones: stack modal config grid */
 @media (max-width: 600px) and (orientation: portrait) {
-    .connect-card {
-        flex-direction: column;
-        width: 100%;
-        height: 100%;
-    }
-
-    .connect-brand {
-        width: 100%;
-        min-width: unset;
-        padding: var(--sp-4) var(--sp-3);
-        border-right: none;
-        border-bottom: 1px solid var(--outline-variant);
-    }
-
-    .connect-form {
-        padding: var(--sp-3);
-    }
-
     .config-grid {
         grid-template-columns: 1fr;
     }
